@@ -486,6 +486,14 @@ if(PODOFO_BUILD_UNSUPPORTED_TOOLS)
     add_subdirectory(tools)
 endif()
 
+# libFuzzer harnesses. Build with clang and a static library, eg.
+# -DPODOFO_BUILD_STATIC=TRUE -DPODOFO_BUILD_FUZZERS=TRUE
+# OSS-Fuzz and ClusterFuzzLite pass their engine in LIB_FUZZING_ENGINE
+option(PODOFO_BUILD_FUZZERS "Build the libFuzzer harnesses in test/fuzz" FALSE)
+if(PODOFO_BUILD_FUZZERS)
+    add_subdirectory(test/fuzz)
+endif()
+
 # Enable packaging
 set(CPACK_PACKAGE_DESCRIPTION "A C++ PDF manipulation library")
 set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/podofo/podofo")
