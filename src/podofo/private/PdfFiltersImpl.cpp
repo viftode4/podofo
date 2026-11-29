@@ -606,6 +606,7 @@ void PdfFlateFilter::DecodeBlockImpl(const char* buffer, size_t len)
         catch (PdfError& e)
         {
             // clean up after any output stream errors
+            (void)inflateEnd(&m_stream);
             PODOFO_PUSH_FRAME(e);
             throw;
         }
