@@ -232,8 +232,11 @@ bool isNumber(string_view token, uint32_t& num)
 // updates or other situations
 bool PdfParser::tryRebuildCrossReference(InputStreamDevice& device)
 {
+    // Without a valid header there is nothing to recover from
+    if (m_PdfVersion == PdfVersion::Unknown)
+        return false;
+
     // Stash the detected version
-    PODOFO_ASSERT(m_PdfVersion != PdfVersion::Unknown);
     auto version = m_PdfVersion;
     auto magicOffset = m_MagicOffset;
     clear();
