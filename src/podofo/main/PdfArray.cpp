@@ -510,8 +510,11 @@ void PdfArray::reallocate(unsigned capacity)
         // over at once and the previous one is released without destroying the
         // elements in it. Only the back pointers to the new addresses are fixed.
         // Cast to void* is required to silence -Wclass-memaccess in gcc 
-        std::memcpy((void*)data, (void*)m_data, (size_t)m_size * sizeof(PdfObject));
-        relocateBackPointers(data, m_size);
+        if (m_size != 0)
+        {
+            std::memcpy((void*)data, (void*)m_data, (size_t)m_size * sizeof(PdfObject));
+            relocateBackPointers(data, m_size);
+        }
     }
 
     ::operator delete(m_data);
