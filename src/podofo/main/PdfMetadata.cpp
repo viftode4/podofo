@@ -338,9 +338,9 @@ void PdfMetadata::Invalidate()
 
 void PdfMetadata::invalidate()
 {
+    delete m_metadata;
     m_metadata = nullptr;
     m_xmpSynced = false;
-    m_metadata = { };
 }
 
 void PdfMetadata::ensureInitialized()
